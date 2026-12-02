@@ -9,31 +9,47 @@ A live, runnable end-to-end Accounts Payable (AP) invoice processing system buil
 4. **Explicit & Fuzzy PO Matching + Stateful Balance Ledger**: Matches explicit PO references or infers missing PO numbers by vendor + line-item token overlap, enforces configurable tolerance thresholds (`±2%` / `$50`), and decrements remaining PO balances live in SQLite across partial/split invoices.
 5. **Live Run UI, History Dashboard & Human-in-the-Loop (HITL)**: Streams all 5 stages in real time via Server-Sent Events (SSE), renders a preview of the actual PDF page alongside extracted JSON and PO utilization bars, and lets AP analysts approve/reject flagged exceptions with audit notes.
 
-## Quick Start (Run Locally in 60 Seconds)
+
+## Quick Start
 
 ```bash
 # 1. Install system OCR dependency (one-time)
+# Windows: Install Tesseract OCR from:
+# https://github.com/UB-Mannheim/tesseract/wiki
 # macOS: brew install tesseract
 # Ubuntu/Debian: sudo apt-get install -y tesseract-ocr
 
-# 2. Install Python dependencies
+# 2. Create and activate virtual environment
+# Recommended: Python 3.12
+# Windows:
+py -3.12 -m venv venv
+venv\Scripts\activate
+
+# macOS/Linux:
+python3.12 -m venv venv
+source venv/bin/activate
+
+# 3. Install Python dependencies
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 
-# 3. Start the live web app
+# 4. Start the live web app
 uvicorn app:app --reload --port 8000
 ```
+
 Open **http://localhost:8000** in your browser.
 
 *(Optional)* Enable Gemini Multimodal AI extraction:
+
 ```bash
+# Windows PowerShell:
+$env:GEMINI_API_KEY="your-key-here"
+
+# macOS/Linux:
 export GEMINI_API_KEY="your-key-here"
+
 uvicorn app:app --reload --port 8000
 ```
-
-## Deploy to a Free Live Public URL (for Day 7 Submission)
-1. Push this folder to a GitHub repository.
-2. Go to [Render.com](https://render.com) → **New +** → **Blueprint** (or **Web Service** using the included `Dockerfile`).
-3. Connect your repo — Render reads `render.yaml` and `Dockerfile` (which automatically installs `tesseract-ocr`), builds in ~2 minutes, and gives you a live `https://...onrender.com` URL ready to submit!
 
 ## Included Test Suite (`sample_invoices/`)
 | File | Scenario | Expected Outcome |
